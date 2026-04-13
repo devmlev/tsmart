@@ -1,0 +1,159 @@
+.card {
+  background: #1e1e2e;
+  border: 1px solid #313244;
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  min-width: 280px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  transition: border-color 0.2s;
+}
+
+.card.online {
+  border-color: #a6e3a1;
+}
+
+.card.offline {
+  border-color: #45475a;
+  opacity: 0.7;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.online .indicator {
+  background: #a6e3a1;
+  box-shadow: 0 0 6px #a6e3a1;
+}
+
+.offline .indicator {
+  background: #6c7086;
+}
+
+.deviceId {
+  font-size: 0.85rem;
+  color: #cdd6f4;
+  font-family: monospace;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.badge {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.online .badge {
+  background: #1e3a2f;
+  color: #a6e3a1;
+}
+
+.offline .badge {
+  background: #2a2a3a;
+  color: #6c7086;
+}
+
+.noRelays {
+  color: #6c7086;
+  font-size: 0.85rem;
+  text-align: center;
+  margin: 0.5rem 0;
+}
+
+.relayList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.relayRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.channelLabel {
+  flex: 1;
+  font-size: 0.9rem;
+  color: #bac2de;
+}
+
+.error {
+  font-size: 0.75rem;
+  color: #f38ba8;
+  flex: 1;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Toggle button */
+.toggle {
+  width: 64px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.toggle:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.toggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.toggle.on {
+  background: #a6e3a1;
+  color: #1e1e2e;
+}
+
+.toggle.off {
+  background: #313244;
+  color: #6c7086;
+}
+
+/* Spinner */
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
