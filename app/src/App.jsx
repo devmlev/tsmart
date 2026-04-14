@@ -72,14 +72,17 @@ function App() {
           {Object.keys(devices).length === 0 ? (
             <p className="no-devices">No devices found in this account.</p>
           ) : (
+            
             Object.entries(devices).map(([id, device]) => (
+              console.log(`ID: ${Object.keys(device)[0]}`),
+              console.log("Dados do Dispositivo:", device[Object.keys(device)[0]].type),
               <DeviceCard
-                key={id}
-                deviceId={id}
-                device={device}
+                key={Object.keys(device)[0].toString()}
+                deviceId={Object.keys(device)[0].toString()}
+                device={device[Object.keys(device)[0]].type}
                 serverUri={serverUri.trim()}
                 authKey={authKey.trim()}
-              />
+              />              
             ))
           )}
         </section>

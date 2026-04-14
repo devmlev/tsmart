@@ -22,8 +22,12 @@ export async function listDevices(serverUri, authKey) {
 
   const data = await res.json();
   if (!data.isok) throw new Error(data.errors?.wrong_auth ? "Invalid auth key" : JSON.stringify(data.errors));
+      console.log('Control response:', data.data);
+      const deviceKey = Object.keys(data.data.devices)[0];
 
-  return data.data?.devices_status ?? {};
+      // Acessa o ID usando a chave dinâmica
+      console.log(data.data.devices[deviceKey].id);
+  return data.data ?? {};
 }
 
 /**
@@ -52,7 +56,8 @@ export async function controlRelay(serverUri, authKey, deviceId, channel, turn) 
   if (!res.ok) throw new Error(`HTTP ${res.status}: ${res.statusText}`);
 
   const data = await res.json();
-  if (!data.isok) throw new Error(JSON.stringify(data.errors));
 
+  if (!data.isok) throw new Error(JSON.stringify(data.errors));
+      console.log('Control response:', data);
   return data;
 }
